@@ -8,7 +8,6 @@ import {
   Layers,
   Search,
   ShieldCheck,
-  Sparkles,
   WifiOff,
   AlertTriangle,
 } from 'lucide-react';
@@ -230,8 +229,7 @@ export function HomePage() {
       {/* === 2. SECTION « APPRENEZ • RÉVISEZ • RÉUSSISSEZ » === */}
       <section className="px-5 sm:px-8 lg:px-12 space-y-6">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FD8402]/15 text-[#D96B00] dark:text-[#FD8402] text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FD8402]/15 text-[#D96B00] dark:text-[#FD8402] text-xs font-bold">
             Méthode en 3 étapes
           </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-none text-[#062A52] dark:text-white">
