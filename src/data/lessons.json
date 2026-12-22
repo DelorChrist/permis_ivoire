@@ -1,0 +1,460 @@
+[
+  {
+    "id": "lecon-signalisation-types",
+    "categorie": "signalisation_types",
+    "ordre": 1,
+    "titre": "Les 4 groupes de signalisation",
+    "resume": "Ensemble des signaux destinés à servir d'avertissement sur les routes. Même si vous ne comprenez pas immédiatement la raison d'être d'un panneau, vous devez toujours le respecter : il est placé pour la sécurité de tous.",
+    "points_cles": [
+      "1. La signalisation verticale : ensemble des panneaux implantés le long de la route (divisée en 3 sous-groupes).",
+      "2. La signalisation horizontale : ensemble des marquages peints sur la chaussée (uniquement sur routes bitumées).",
+      "3. La signalisation lumineuse : feux tricolores (feux alternatifs) aux intersections de certaines grandes agglomérations.",
+      "4. La signalisation gestuelle : gestes des agents de force de l'ordre réglant la circulation.",
+      "Les 3 catégories de panneaux : Danger (triangle), Prescription absolue / Ordre (rond), Indication (carré ou rectangle)."
+    ],
+    "sign_ids": [
+      "danger-virage-droite",
+      "interd-sens-interdit",
+      "oblig-tout-droit",
+      "ind-parking",
+      "lum-feu-vert",
+      "gest-agent-profil"
+    ],
+    "page_livret": [3, 4],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-danger-permanent",
+    "categorie": "danger_permanent",
+    "ordre": 2,
+    "titre": "Panneaux de danger permanent",
+    "resume": "Triangles blancs bordés de rouge. Ils imposent une attention particulière et obligent à ralentir en fonction du danger signalé.",
+    "points_cles": [
+      "Forme et couleur : triangle blanc bordé de rouge.",
+      "Distance d'implantation : environ 150 mètres hors agglomération et 50 mètres en agglomération.",
+      "Comportement : ralentir en fonction du danger signalé.",
+      "Exemples du livret : virages, succession de virages, cassis/dos d'âne, chaussée rétrécie, chaussée glissante par temps de pluie, pont mobile, passages à niveau avec ou sans barrières."
+    ],
+    "sign_ids": [
+      "danger-virage-droite",
+      "danger-virage-gauche",
+      "danger-succession-droite",
+      "danger-succession-gauche",
+      "danger-cassis",
+      "danger-retrecie-droite",
+      "danger-retrecie-gauche",
+      "danger-retrecie-principale",
+      "danger-chaussee-glissante",
+      "danger-pont-mobile",
+      "danger-pn-barriere",
+      "danger-pn-sans-barriere"
+    ],
+    "page_livret": [4, 5],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-interdiction",
+    "categorie": "interdiction",
+    "ordre": 3,
+    "titre": "Panneaux d'interdiction",
+    "resume": "Ronds blancs bordés de rouge (prescription absolue). Ils sont placés à l'endroit même où commence l'interdiction, sauf panonceau de distance ou de rappel.",
+    "points_cles": [
+      "Placés à l'endroit même où commence l'interdiction (sauf panonceau de distance ou de rappel).",
+      "À respecter jusqu'au panneau qui y met fin ou jusqu'à la prochaine intersection.",
+      "Les panneaux « HALTE » imposent un arrêt obligatoire (douane, gendarmerie, police, péage).",
+      "Limitations présentes dans le livret : longueur 10 m, largeur 2,5 m, hauteur 3,5 m, PTAC/PTRA 5,5 t, vitesse 50 km/h, intervalle minimal 70 m."
+    ],
+    "sign_ids": [
+      "interd-circulation-interdite",
+      "interd-sens-interdit",
+      "interd-tourner-droite",
+      "interd-tourner-gauche",
+      "interd-demi-tour",
+      "interd-depasser",
+      "interd-depasser-pl",
+      "interd-halte-douane",
+      "interd-halte-gendarmerie",
+      "interd-halte-police",
+      "interd-halte-peage",
+      "interd-moteur-sauf-cyclo",
+      "interd-tous-moteurs",
+      "interd-marchandises",
+      "interd-pietons",
+      "interd-cycles",
+      "interd-traction-animale",
+      "interd-agricole",
+      "interd-charrettes-bras",
+      "interd-transport-commun",
+      "interd-cyclomoteurs",
+      "interd-motos",
+      "interd-longueur-10m",
+      "interd-largeur-2-5m",
+      "interd-hauteur-3-5m",
+      "interd-poids-5-5t",
+      "interd-essieu-2-5t",
+      "interd-vitesse-50",
+      "interd-ceder-sens-inverse",
+      "interd-klaxon",
+      "interd-intervalle-70m",
+      "interd-explosifs",
+      "interd-polluants-eaux",
+      "interd-matieres-dangereuses",
+      "interd-caravane",
+      "interd-inscription"
+    ],
+    "page_livret": [8, 9],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-fin-interdiction",
+    "categorie": "fin_interdiction",
+    "ordre": 4,
+    "titre": "Fin d'interdiction",
+    "resume": "Ronds blancs bordés de noir barrés d'une diagonale. Ils mettent fin à une interdiction précédemment signalée aux véhicules en mouvement.",
+    "points_cles": [
+      "Le panneau « Fin de toutes les interdictions » met fin aux interdictions imposées aux véhicules en mouvement.",
+      "Attention : il ne met PAS fin à l'interdiction de s'arrêter et de stationner.",
+      "Les autres panneaux lèvent une interdiction précise (vitesse 70 km/h, dépassement, avertisseurs sonores, mention écrite)."
+    ],
+    "sign_ids": [
+      "fin-interd-toutes",
+      "fin-interd-vitesse-70",
+      "fin-interd-depasser",
+      "fin-interd-depasser-pl",
+      "fin-interd-klaxon",
+      "fin-interd-inscription"
+    ],
+    "page_livret": [4, 10],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-obligation",
+    "categorie": "obligation",
+    "ordre": 5,
+    "titre": "Panneaux d'obligation",
+    "resume": "Ronds bleus. Ils rendent obligatoire un passage, une direction ou imposent des règles de circulation à certains usagers.",
+    "points_cles": [
+      "Forme et couleur : rond bleu.",
+      "Les flèches droites/gauches horizontales obligent à tourner avant le panneau ; les flèches coudées s'appliquent à la prochaine intersection.",
+      "Les flèches obliques vers le bas indiquent le côté obligatoire de contournement d'un obstacle.",
+      "Autres obligations du livret : sens giratoire, voies réservées (cycles, piétons, cavaliers, bus, tramways), chaînes à neige, vitesse minimale 30 km/h, allumez vos feux."
+    ],
+    "sign_ids": [
+      "oblig-tourner-droite",
+      "oblig-tourner-gauche",
+      "oblig-contournement-droite",
+      "oblig-contournement-gauche",
+      "oblig-tout-droit",
+      "oblig-intersection-droite",
+      "oblig-intersection-gauche",
+      "oblig-droit-ou-droite",
+      "oblig-droit-ou-gauche",
+      "oblig-gauche-ou-droite",
+      "oblig-giratoire",
+      "oblig-piste-cyclable",
+      "oblig-pietons",
+      "oblig-cavaliers",
+      "oblig-chaines-neige",
+      "oblig-vitesse-min-30",
+      "oblig-voie-bus",
+      "oblig-voie-tramways",
+      "oblig-allumez-feux"
+    ],
+    "page_livret": [4, 11],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-fin-obligation",
+    "categorie": "fin_obligation",
+    "ordre": 6,
+    "titre": "Fin d'obligation",
+    "resume": "Ils mettent fin à l'obligation précédemment imposée. En règle générale, le panneau à fond bleu est traversé par une diagonale rouge.",
+    "points_cles": [
+      "En règle générale : rond bleu barré d'une diagonale rouge.",
+      "Exception mentionnée par le livret : certaines fins d'obligation s'affichent par texte sans diagonale rouge (ex. fin d'allumage des feux)."
+    ],
+    "sign_ids": [
+      "fin-oblig-tramways",
+      "fin-oblig-cyclable",
+      "fin-oblig-pietons",
+      "fin-oblig-cavaliers",
+      "fin-oblig-vitesse-min-30",
+      "fin-oblig-chaines-neige",
+      "fin-oblig-voie-bus",
+      "fin-oblig-feux"
+    ],
+    "page_livret": [4, 12],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-stationnement",
+    "categorie": "stationnement",
+    "ordre": 7,
+    "titre": "Panneaux de stationnement",
+    "resume": "Ils indiquent des rues ou des zones où l'arrêt et/ou le stationnement sont réglementés.",
+    "points_cles": [
+      "Une barre rouge diagonale : stationnement interdit.",
+      "Une croix rouge (X) : arrêt ET stationnement interdits.",
+      "Alternance semi-mensuelle : 1.15 (interdit du 1er au 15) et 16.31 (interdit du 16 à la fin du mois).",
+      "Les panonceaux fléchés précisent la portée : avant et après (↕), à partir du panneau (↑), jusqu'au panneau (↓), à gauche (←), à droite (→)."
+    ],
+    "sign_ids": [
+      "stat-interdit",
+      "stat-interdit-1-15",
+      "stat-interdit-16-31",
+      "stat-arret-et-stat-interdits",
+      "stat-avant-apres",
+      "stat-a-partir",
+      "stat-jusquau",
+      "stat-gauche",
+      "stat-droite",
+      "stat-marchandises",
+      "stat-disque",
+      "stat-payant"
+    ],
+    "page_livret": [13],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-zones",
+    "categorie": "zones",
+    "ordre": 8,
+    "titre": "Entrées et sorties de zone / Zone 30",
+    "resume": "Des panneaux carrés ou rectangulaires encadrent les règles applicables à toute une zone (stationnement ou vitesse limitée).",
+    "points_cles": [
+      "Entrée de zone : fond blanc avec le panneau rond en couleur ; la règle vaut jusqu'à la sortie de zone.",
+      "Sortie de zone : pictogramme grisé barré d'une diagonale noire.",
+      "Zone à vitesse limitée (Zone 30) : début « ZONE 30 », fin « FIN DE ZONE 30 »."
+    ],
+    "sign_ids": [
+      "zone-entree-stat-interdit",
+      "zone-entree-alternee",
+      "zone-entree-disque",
+      "zone-entree-payant",
+      "zone-sortie-stat-interdit",
+      "zone-sortie-alternee",
+      "zone-30-debut",
+      "zone-30-fin"
+    ],
+    "page_livret": [14],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-passage-niveau",
+    "categorie": "passage_niveau",
+    "ordre": 9,
+    "titre": "Passage à niveau (signaux de position)",
+    "resume": "Signaux placés immédiatement devant la voie ferrée. Attention : les pages 15 et 16 du livret (début du chapitre) sont absentes du scan.",
+    "points_cles": [
+      "Croix de Saint-André simple : passage à niveau non gardé à une seule voie ferrée.",
+      "Avec panneau STOP : arrêt obligatoire avant de traverser les voies.",
+      "Croix double avec feu : plusieurs voies ferrées avec signalisation automatique lumineuse.",
+      "Rappel du livret : « Un train peut en cacher un autre »."
+    ],
+    "sign_ids": [
+      "danger-pn-barriere",
+      "danger-pn-sans-barriere",
+      "pn-une-voie",
+      "pn-une-voie-stop",
+      "pn-plusieurs-voies-lum",
+      "pn-une-voie-lum",
+      "pn-demi-barriere"
+    ],
+    "page_livret": [5, 17],
+    "statut": "a_verifier",
+    "note_verification": "Pages 15 et 16 du livret absentes du scan ; titre de la page 17 incohérent avec la demi-barrière illustrée."
+  },
+  {
+    "id": "lecon-indication",
+    "categorie": "indication",
+    "ordre": 10,
+    "titre": "Panneaux d'indication",
+    "resume": "Carrés bleus bordés de blanc ou carrés blancs bordés de bleu. Ils donnent des informations sur la conduite ou sur des aménagements mis en place.",
+    "points_cles": [
+      "Informations utiles : parking (P), hôpital (H : évitez le bruit), taxis, sens unique, chemin sans issue.",
+      "Vitesse conseillée (30 km/h) et fin de vitesse conseillée (barrée de rouge).",
+      "Aménagements : passage piétons, ralentisseur, aire piétonne, entrée/fin d'autoroute, tunnel, SOS, poste de secours.",
+      "Priorité par rapport à la circulation venant en sens inverse : flèche blanche montante."
+    ],
+    "sign_ids": [
+      "ind-parking",
+      "ind-hopital",
+      "ind-vitesse-conseillee-30",
+      "ind-fin-vitesse-conseillee-30",
+      "ind-taxis",
+      "ind-sens-unique",
+      "ind-sans-issue",
+      "ind-priorite-sens-inverse",
+      "ind-passage-pieton",
+      "ind-ralentisseur",
+      "ind-autoroute-entree",
+      "ind-autoroute-fin",
+      "ind-aire-pietonne",
+      "ind-sos",
+      "ind-secours",
+      "ind-trottoir",
+      "ind-tunnel-entree",
+      "ind-tunnel-sortie",
+      "ind-info",
+      "ind-station-service"
+    ],
+    "page_livret": [18, 19, 20, 21, 22],
+    "statut": "a_verifier",
+    "note_verification": "Certains pictogrammes de la page 20 sont sans légende dans le livret."
+  },
+  {
+    "id": "lecon-balises",
+    "categorie": "balises",
+    "ordre": 11,
+    "titre": "Les balises",
+    "resume": "Dispositifs placés au bord de la chaussée pour guider, délimiter et signaler des points particuliers (virages, intersections, îlots, vent).",
+    "points_cles": [
+      "Balises de virage : blanches à bande rouge (chapeau rouge en régions de neige).",
+      "Balises de virage très dangereux : chevrons orientés dans le sens de la courbe.",
+      "Balise de musoir (verte et blanche) : signale la divergence des voies.",
+      "Balise d'intersection : rend l'intersection plus visible.",
+      "Balise de tête d'îlot : la flèche précise de quel côté passer.",
+      "Manche à air : indique la force et la direction du vent."
+    ],
+    "sign_ids": [
+      "balise-virage",
+      "balise-virage-tres-dangereux",
+      "balise-chevrons-rouges",
+      "balise-musoir",
+      "balise-intersection",
+      "balise-tete-ilot",
+      "balise-manche-air"
+    ],
+    "page_livret": [23],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-signaux-temporaires",
+    "categorie": "signaux_temporaires",
+    "ordre": 12,
+    "titre": "Signaux temporaires",
+    "resume": "Triangles jaunes bordés de rouge et équipements de chantier (cônes, barrages, déviations) annonçant un danger ou une modification temporaire.",
+    "points_cles": [
+      "Panneaux de danger temporaire : triangle jaune bordé de rouge (travaux, bouchon, feux temporaires, accident, gravillons, chaussée glissante…).",
+      "Cône de Lubeck : délimite la position des obstacles temporaires.",
+      "Barrages et barrières : signalent des travaux ou un rétrécissement temporaire.",
+      "Déviations : panneaux jaunes indiquant l'itinéraire temporaire (ex. à 500 m) et sa fin."
+    ],
+    "sign_ids": [
+      "temp-travaux",
+      "temp-chaussee-retrecie",
+      "temp-bouchon",
+      "temp-autres-dangers",
+      "temp-feux",
+      "temp-chaussee-glissante",
+      "temp-accident",
+      "temp-gravillons",
+      "temp-cone",
+      "temp-barrage",
+      "temp-deviation",
+      "temp-fin-deviation"
+    ],
+    "page_livret": [4, 24],
+    "statut": "ok"
+  },
+  {
+    "id": "lecon-cas-priorite",
+    "categorie": "cas_priorite",
+    "ordre": 13,
+    "titre": "Cas de priorité (à droite / passage / céder)",
+    "resume": "La page 25 du livret regroupe trois grands cas : priorité à droite, priorité de passage et céder le passage (panneaux, feux, agent).",
+    "points_cles": [
+      "Priorité à droite : intersection sans signalisation, panneau « X », balise d'intersection, sens giratoire (sur l'illustration p.25), feu jaune (à vérifier).",
+      "Priorité de passage : route prioritaire (losange jaune), feu vert, agent vu de profil.",
+      "Céder le passage : triangle pointe en bas, STOP, feu rouge, agent vu de face ou de dos, barrière de passage à niveau, ambulance (véhicule d'urgence)."
+    ],
+    "sign_ids": [
+      "prio-droite-intersection",
+      "prio-passage-route-prioritaire",
+      "prio-ceder-passage",
+      "prio-stop",
+      "lum-feu-vert",
+      "lum-feu-jaune",
+      "lum-feu-rouge",
+      "gest-agent-profil",
+      "gest-agent-face-dos"
+    ],
+    "page_livret": [25],
+    "statut": "a_verifier",
+    "note_verification": "Le feu jaune figure sous « priorité à droite » page 25 sans explication textuelle."
+  },
+  {
+    "id": "lecon-ordre-passage",
+    "categorie": "ordre_passage",
+    "ordre": 14,
+    "titre": "Ordre de passage aux intersections",
+    "resume": "Les 7 schémas des pages 26 et 27 du livret expliquent dans quel ordre passent les voitures bleue, jaune, rouge (et verte).",
+    "points_cles": [
+      "Intersection sans signalisation (p.26) : 1. Bleue, 2. Jaune (tourne derrière la bleue), 3. Rouge.",
+      "Intersection avec signalisation (p.26) : 1. Rouge avance, 2. Jaune passe derrière la rouge, 3. Bleue passe, 4. Rouge passe derrière la bleue.",
+      "Ligne « Cédez le passage » (p.26) : 1. Bleue, 2. Jaune (derrière la bleue), 3. Rouge et verte.",
+      "Ligne « STOP » (p.27) : 1. Bleue, 2. Jaune (derrière la bleue), 3. Rouge (s'arrête au stop et repart route libre).",
+      "Priorité ponctuelle (p.27) : 1. Rouge, 2. Bleue (derrière la rouge), 3. Jaune dès que la voie est libre.",
+      "Caractère prioritaire (p.27) : 1. Jaune, 2. Bleue (derrière la jaune), 3. Rouge (s'arrête au stop et repart route libre).",
+      "Intersection complexe : sur le panonceau-schéma, les branches prioritaires sont figurées en traits épais."
+    ],
+    "sign_ids": [
+      "prio-droite-intersection",
+      "prio-passage-route-prioritaire",
+      "prio-ceder-passage",
+      "prio-stop"
+    ],
+    "page_livret": [26, 27],
+    "statut": "a_verifier",
+    "note_verification": "Page 26, texte partiellement coupé : « représentée par le tra… dans le prolongement du poteau »."
+  },
+  {
+    "id": "lecon-horizontale",
+    "categorie": "horizontale",
+    "ordre": 15,
+    "titre": "Signalisation horizontale",
+    "resume": "C'est l'ensemble des marquages peints sur la chaussée. Cette signalisation n'est utilisée que sur les routes bitumées.",
+    "points_cles": [
+      "Définition du livret (page 3) : ensemble des marquages peints sur la chaussée.",
+      "Utilisée uniquement sur les routes bitumées.",
+      "Le livret renvoie aux pages 30 et 31 pour plus de détails (pages absentes du scan)."
+    ],
+    "sign_ids": [],
+    "page_livret": [3],
+    "statut": "a_completer",
+    "note_verification": "Pages 30 et 31 du livret absentes du scan."
+  },
+  {
+    "id": "lecon-lumineuse",
+    "categorie": "lumineuse",
+    "ordre": 16,
+    "titre": "Signalisation lumineuse",
+    "resume": "Ce sont les feux tricolores encore appelés feux alternatifs qui règlent la circulation aux intersections de routes de certaines grandes agglomérations.",
+    "points_cles": [
+      "Feu vert : classé dans les cas de priorité de passage (p.25).",
+      "Feu rouge : classé dans les cas de céder le passage (p.25).",
+      "Feu jaune : figuré sous priorité à droite (p.25, à vérifier).",
+      "Détails attendus aux pages 30 et 31 du livret (absentes du scan)."
+    ],
+    "sign_ids": ["lum-feu-vert", "lum-feu-jaune", "lum-feu-rouge"],
+    "page_livret": [3, 25],
+    "statut": "a_completer",
+    "note_verification": "Pages 30 et 31 du livret absentes du scan."
+  },
+  {
+    "id": "lecon-gestuelle",
+    "categorie": "gestuelle",
+    "ordre": 17,
+    "titre": "Signalisation gestuelle",
+    "resume": "C'est l'ensemble des gestes que font les agents de force de l'ordre réglant la circulation.",
+    "points_cles": [
+      "Agent vu de profil : priorité de passage (p.25).",
+      "Agent vu de face ou de dos : céder le passage / arrêt (p.25).",
+      "Détails attendus aux pages 30 et 31 du livret (absentes du scan)."
+    ],
+    "sign_ids": ["gest-agent-profil", "gest-agent-face-dos"],
+    "page_livret": [3, 25],
+    "statut": "a_completer",
+    "note_verification": "Pages 30 et 31 du livret absentes du scan."
+  }
+]

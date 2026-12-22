@@ -1,0 +1,164 @@
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-bg: #FFFFFF;
+    --surface-card: #FFFFFF;
+    --surface-muted: #F2F5F9;
+    --surface-border: #D8E0EA;
+    --text-primary: #062A52;
+    --text-secondary: #3E5570;
+    --road-stripe: rgba(6, 42, 82, 0.14);
+    color-scheme: light;
+  }
+
+  .dark {
+    --surface-bg: #071628;
+    --surface-card: #0C2340;
+    --surface-muted: #123157;
+    --surface-border: #1F4B7A;
+    --text-primary: #F5F7FA;
+    --text-secondary: #B7C9DF;
+    --road-stripe: rgba(245, 247, 250, 0.18);
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid #FD8402;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Liseré tricolore ivoirien (orange / blanc / vert) fidèle au logo */
+  .ivoire-stripe {
+    background: linear-gradient(
+      90deg,
+      #FD8402 0%,
+      #FD8402 36%,
+      #FFFFFF 36%,
+      #FFFFFF 64%,
+      #0AB449 64%,
+      #0AB449 100%
+    );
+  }
+
+  /* Ligne discontinue façon marquage au sol */
+  .road-divider {
+    height: 3px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--road-stripe) 0 18px,
+      transparent 18px 34px
+    );
+  }
+
+  /* Bordure rétro-réfléchissante façon plaque de signalisation */
+  .plaque {
+    background-color: var(--surface-card);
+    border: 2px solid var(--surface-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 0 rgba(6, 42, 82, 0.12), 0 8px 20px -10px rgba(6, 42, 82, 0.22);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .dark .plaque {
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 8px 20px -8px rgba(0, 0, 0, 0.7);
+  }
+
+  .plaque-interactive:hover {
+    transform: translateY(-1px);
+    border-color: #FD8402;
+  }
+
+  .dark .plaque-interactive:hover {
+    border-color: #FD8402;
+  }
+
+  .plaque-interactive:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Animation respectant prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Carte retournable pour flashcards */
+.flashcard-scene {
+  perspective: 1100px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Masquer la barre de défilement sur les onglets mobiles */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area pour mobile standalone */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}

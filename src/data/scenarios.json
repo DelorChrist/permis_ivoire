@@ -1,0 +1,434 @@
+[
+  {
+    "id": "scenario-zone30",
+    "titre": "Quartier calme & Zone 30",
+    "description": "Entrée en zone 30, passage piétons, ralentisseur et fin de zone. Respecte la vitesse limitée à 30 km/h.",
+    "environnement": "zone30",
+    "niveau": 1,
+    "agglomeration": true,
+    "longueur_m": 420,
+    "categories": ["zones", "indication", "stationnement"],
+    "evenements": [
+      {
+        "id": "ev-z30-1",
+        "sign_id": "zone-30-debut",
+        "type": "panneau",
+        "declencheur_m": 80,
+        "fenetre_m": 120,
+        "action_attendue": "vitesse_max",
+        "vitesse_max": 30,
+        "msg_ok": "Bien : vitesse maintenue à 30 km/h maximum dans la zone 30.",
+        "msg_erreur": "Trop vite ! Le panneau Début de zone 30 limite la vitesse à 30 km/h.",
+        "lecon_id": "lecon-zones"
+      },
+      {
+        "id": "ev-z30-2",
+        "sign_id": "ind-passage-pieton",
+        "type": "panneau",
+        "declencheur_m": 200,
+        "fenetre_m": 90,
+        "action_attendue": "ralentir",
+        "vitesse_max": 25,
+        "msg_ok": "Bien : tu as ralenti à l'approche du passage pour piétons.",
+        "msg_erreur": "Ralentis avant un passage pour piétons pour rester maître de ton véhicule.",
+        "lecon_id": "lecon-indication"
+      },
+      {
+        "id": "ev-z30-3",
+        "sign_id": "ind-ralentisseur",
+        "type": "panneau",
+        "declencheur_m": 300,
+        "fenetre_m": 80,
+        "action_attendue": "ralentir",
+        "vitesse_max": 25,
+        "msg_ok": "Bien : vitesse adaptée au ralentisseur.",
+        "msg_erreur": "Tu arrives trop vite sur le ralentisseur.",
+        "lecon_id": "lecon-indication"
+      },
+      {
+        "id": "ev-z30-4",
+        "sign_id": "zone-30-fin",
+        "type": "panneau",
+        "declencheur_m": 380,
+        "fenetre_m": 80,
+        "action_attendue": "passer",
+        "msg_ok": "Bien : fin de zone 30 identifiée.",
+        "msg_erreur": "Continue prudemment après la fin de zone 30.",
+        "lecon_id": "lecon-zones"
+      }
+    ]
+  },
+  {
+    "id": "scenario-virages",
+    "titre": "Route hors agglomération & Virages",
+    "description": "Panneaux de danger permanent annoncés à 150 m avant : virages, cassis, chaussée glissante.",
+    "environnement": "virages",
+    "niveau": 2,
+    "agglomeration": false,
+    "longueur_m": 720,
+    "categories": ["danger_permanent", "balises"],
+    "evenements": [
+      {
+        "id": "ev-vir-1",
+        "sign_id": "danger-virage-droite",
+        "type": "panneau",
+        "declencheur_m": 150,
+        "fenetre_m": 130,
+        "action_attendue": "ralentir",
+        "vitesse_max": 45,
+        "msg_ok": "Bien : tu as ralenti avant le virage (danger annoncé 150 m avant hors agglomération).",
+        "msg_erreur": "Panneau de danger (150 m hors agglo) : ralentis avant le virage !",
+        "lecon_id": "lecon-danger-permanent"
+      },
+      {
+        "id": "ev-vir-2",
+        "sign_id": "danger-cassis",
+        "type": "panneau",
+        "declencheur_m": 380,
+        "fenetre_m": 120,
+        "action_attendue": "ralentir",
+        "vitesse_max": 40,
+        "msg_ok": "Bien : allure réduite pour le cassis ou dos d'âne.",
+        "msg_erreur": "Trop vite avant le cassis : ralentis en fonction du danger.",
+        "lecon_id": "lecon-danger-permanent"
+      },
+      {
+        "id": "ev-vir-3",
+        "sign_id": "danger-chaussee-glissante",
+        "type": "panneau",
+        "declencheur_m": 600,
+        "fenetre_m": 120,
+        "action_attendue": "ralentir",
+        "vitesse_max": 40,
+        "msg_ok": "Bien : tu as ralenti sur la chaussée glissante.",
+        "msg_erreur": "Chaussée glissante par temps de pluie : réduis ta vitesse !",
+        "lecon_id": "lecon-danger-permanent"
+      }
+    ]
+  },
+  {
+    "id": "scenario-ville-feux-agent",
+    "titre": "Ville : feux tricolores & agent",
+    "description": "Limitation 50 km/h, feu rouge, agent de face puis agent de profil, comme regroupés page 25 du livret.",
+    "environnement": "ville",
+    "niveau": 2,
+    "agglomeration": true,
+    "longueur_m": 700,
+    "categories": ["interdiction", "lumineuse", "gestuelle", "cas_priorite", "obligation"],
+    "evenements": [
+      {
+        "id": "ev-vil-1",
+        "sign_id": "interd-vitesse-50",
+        "type": "panneau",
+        "declencheur_m": 70,
+        "fenetre_m": 110,
+        "action_attendue": "vitesse_max",
+        "vitesse_max": 50,
+        "msg_ok": "Bien : limitation à 50 km/h respectée dès le panneau.",
+        "msg_erreur": "Vitesse supérieure à 50 km/h ! L'interdiction commence à l'endroit même du panneau.",
+        "lecon_id": "lecon-interdiction"
+      },
+      {
+        "id": "ev-vil-2",
+        "sign_id": "lum-feu-rouge",
+        "type": "feu",
+        "feu_couleur": "rouge",
+        "declencheur_m": 220,
+        "fenetre_m": 90,
+        "action_attendue": "arreter",
+        "vitesse_max": 2,
+        "msg_ok": "Bien : arrêt complet devant le feu rouge (cas de céder le passage).",
+        "msg_erreur": "Feu rouge ! Tu dois t'arrêter et céder le passage (p.25).",
+        "lecon_id": "lecon-cas-priorite"
+      },
+      {
+        "id": "ev-vil-3",
+        "sign_id": "gest-agent-face-dos",
+        "type": "agent",
+        "agent_position": "face",
+        "declencheur_m": 360,
+        "fenetre_m": 90,
+        "action_attendue": "arreter",
+        "vitesse_max": 2,
+        "msg_ok": "Bien : arrêt devant l'agent vu de face (céder le passage, p.25).",
+        "msg_erreur": "Agent vu de face ou de dos : il faut s'arrêter et céder le passage (p.25).",
+        "lecon_id": "lecon-gestuelle"
+      },
+      {
+        "id": "ev-vil-4",
+        "sign_id": "gest-agent-profil",
+        "type": "agent",
+        "agent_position": "profil",
+        "declencheur_m": 490,
+        "fenetre_m": 90,
+        "action_attendue": "passer",
+        "msg_ok": "Bien : agent vu de profil = priorité de passage.",
+        "msg_erreur": "Agent vu de profil : tu as la priorité de passage.",
+        "lecon_id": "lecon-gestuelle"
+      },
+      {
+        "id": "ev-vil-5",
+        "sign_id": "oblig-giratoire",
+        "type": "panneau",
+        "declencheur_m": 620,
+        "fenetre_m": 90,
+        "action_attendue": "ralentir",
+        "vitesse_max": 35,
+        "msg_ok": "Bien : tu as ralenti en abordant le sens giratoire.",
+        "msg_erreur": "Sens giratoire obligatoire : ralentis et contourne l'îlot par la droite.",
+        "lecon_id": "lecon-obligation"
+      }
+    ]
+  },
+  {
+    "id": "scenario-passage-niveau",
+    "titre": "Passage à niveau",
+    "description": "Approche d'un passage à niveau avec et sans barrières. Un train peut en cacher un autre.",
+    "environnement": "passage_niveau",
+    "niveau": 3,
+    "agglomeration": false,
+    "longueur_m": 520,
+    "categories": ["passage_niveau", "danger_permanent"],
+    "evenements": [
+      {
+        "id": "ev-pn-1",
+        "sign_id": "danger-pn-sans-barriere",
+        "type": "panneau",
+        "declencheur_m": 150,
+        "fenetre_m": 120,
+        "action_attendue": "ralentir",
+        "vitesse_max": 40,
+        "msg_ok": "Bien : tu as ralenti à l'approche du passage à niveau sans barrières.",
+        "msg_erreur": "Danger annoncé à 150 m : ralentis avant la voie ferrée.",
+        "lecon_id": "lecon-passage-niveau"
+      },
+      {
+        "id": "ev-pn-2",
+        "sign_id": "pn-une-voie-stop",
+        "type": "passage_niveau",
+        "declencheur_m": 320,
+        "fenetre_m": 80,
+        "action_attendue": "arreter",
+        "vitesse_max": 2,
+        "msg_ok": "Bien : arrêt obligatoire marqué avant de traverser la voie ferrée.",
+        "msg_erreur": "Passage à niveau avec STOP : l'arrêt complet est obligatoire (p.17).",
+        "lecon_id": "lecon-passage-niveau"
+      },
+      {
+        "id": "ev-pn-3",
+        "sign_id": "pn-demi-barriere",
+        "type": "passage_niveau",
+        "declencheur_m": 460,
+        "fenetre_m": 80,
+        "action_attendue": "arreter",
+        "vitesse_max": 2,
+        "msg_ok": "Bien : tu es arrêté devant la demi-barrière automatique. Un train peut en cacher un autre.",
+        "msg_erreur": "Arrête-toi au signal lumineux et à la demi-barrière (p.17).",
+        "lecon_id": "lecon-passage-niveau"
+      }
+    ]
+  },
+  {
+    "id": "scenario-travaux",
+    "titre": "Travaux & Déviations",
+    "description": "Zone de signaux temporaires : triangles jaunes, cônes, ralentissement et changement de voie.",
+    "environnement": "travaux",
+    "niveau": 3,
+    "agglomeration": true,
+    "longueur_m": 500,
+    "categories": ["signaux_temporaires", "obligation"],
+    "evenements": [
+      {
+        "id": "ev-trv-1",
+        "sign_id": "temp-travaux",
+        "type": "panneau",
+        "declencheur_m": 90,
+        "fenetre_m": 110,
+        "action_attendue": "ralentir",
+        "vitesse_max": 35,
+        "msg_ok": "Bien : vitesse réduite devant le panneau Travaux.",
+        "msg_erreur": "Panneau temporaire jaune Travaux : ralentis avant la zone de chantier.",
+        "lecon_id": "lecon-signaux-temporaires"
+      },
+      {
+        "id": "ev-trv-2",
+        "sign_id": "oblig-contournement-gauche",
+        "type": "panneau",
+        "declencheur_m": 240,
+        "fenetre_m": 110,
+        "action_attendue": "voie_g",
+        "msg_ok": "Bien : tu as contourné l'obstacle par la voie de gauche.",
+        "msg_erreur": "Flèche oblique à gauche : passe dans la voie de gauche pour contourner l'obstacle.",
+        "lecon_id": "lecon-obligation"
+      },
+      {
+        "id": "ev-trv-3",
+        "sign_id": "temp-gravillons",
+        "type": "panneau",
+        "declencheur_m": 390,
+        "fenetre_m": 100,
+        "action_attendue": "ralentir",
+        "vitesse_max": 35,
+        "msg_ok": "Bien : allure modérée face au risque de gravillons.",
+        "msg_erreur": "Projection de gravillons : ralentis.",
+        "lecon_id": "lecon-signaux-temporaires"
+      }
+    ]
+  },
+  {
+    "id": "scenario-carrefours-priorite",
+    "titre": "Carrefours & Ordre de passage",
+    "description": "Résous les schémas de priorité du livret (pages 26 et 27) en cliquant les voitures bleue, jaune et rouge dans l'ordre.",
+    "environnement": "carrefour",
+    "niveau": 4,
+    "agglomeration": true,
+    "longueur_m": 540,
+    "categories": ["ordre_passage", "cas_priorite"],
+    "evenements": [
+      {
+        "id": "ev-car-1",
+        "sign_id": "prio-droite-intersection",
+        "type": "priorite",
+        "declencheur_m": 160,
+        "fenetre_m": 100,
+        "action_attendue": "ordre_passage",
+        "ordre_attendu": ["bleue", "jaune", "rouge"],
+        "voitures": [
+          { "couleur": "bleue", "label": "Bleue", "depart": "ouest", "direction": "tout_droit" },
+          { "couleur": "jaune", "label": "Jaune", "depart": "nord", "direction": "gauche" },
+          { "couleur": "rouge", "label": "Rouge", "depart": "est", "direction": "tout_droit" }
+        ],
+        "msg_ok": "Exact ! 1. Bleue, 2. Jaune derrière la bleue, 3. Rouge.",
+        "msg_erreur": "Ordre attendu (intersection sans signalisation, p.26) : 1. Bleue, 2. Jaune, 3. Rouge.",
+        "lecon_id": "lecon-ordre-passage"
+      },
+      {
+        "id": "ev-car-2",
+        "sign_id": "prio-stop",
+        "type": "priorite",
+        "declencheur_m": 320,
+        "fenetre_m": 100,
+        "action_attendue": "ordre_passage",
+        "ordre_attendu": ["bleue", "jaune", "rouge"],
+        "voitures": [
+          { "couleur": "bleue", "label": "Bleue", "depart": "ouest", "direction": "tout_droit" },
+          { "couleur": "jaune", "label": "Jaune", "depart": "est", "direction": "gauche" },
+          { "couleur": "rouge", "label": "Rouge", "depart": "sud", "direction": "tout_droit", "signal": "STOP" }
+        ],
+        "msg_ok": "Exact ! La rouge s'arrête au STOP et passe en dernier (p.27).",
+        "msg_erreur": "Ligne STOP (p.27) : 1. Bleue, 2. Jaune derrière la bleue, 3. Rouge après arrêt.",
+        "lecon_id": "lecon-ordre-passage"
+      },
+      {
+        "id": "ev-car-3",
+        "sign_id": "prio-passage-route-prioritaire",
+        "type": "priorite",
+        "declencheur_m": 480,
+        "fenetre_m": 100,
+        "action_attendue": "ordre_passage",
+        "ordre_attendu": ["jaune", "bleue", "rouge"],
+        "voitures": [
+          { "couleur": "jaune", "label": "Jaune", "depart": "nord", "direction": "tout_droit", "signal": "PRIORITAIRE" },
+          { "couleur": "bleue", "label": "Bleue", "depart": "sud", "direction": "gauche", "signal": "PRIORITAIRE" },
+          { "couleur": "rouge", "label": "Rouge", "depart": "est", "direction": "tout_droit", "signal": "STOP" }
+        ],
+        "msg_ok": "Exact ! Caractère prioritaire (p.27) : 1. Jaune, 2. Bleue, 3. Rouge.",
+        "msg_erreur": "Caractère prioritaire (p.27) : 1. Jaune, 2. Bleue derrière la jaune, 3. Rouge.",
+        "lecon_id": "lecon-ordre-passage"
+      }
+    ]
+  },
+  {
+    "id": "scenario-stationnement",
+    "titre": "Zones de stationnement",
+    "description": "Entrée en zone 30, interdiction d'arrêt/stationnement et obligation de vitesse minimale.",
+    "environnement": "stationnement",
+    "niveau": 2,
+    "agglomeration": true,
+    "longueur_m": 440,
+    "categories": ["stationnement", "obligation", "zones"],
+    "evenements": [
+      {
+        "id": "ev-sta-1",
+        "sign_id": "stat-arret-et-stat-interdits",
+        "type": "panneau",
+        "declencheur_m": 120,
+        "fenetre_m": 90,
+        "action_attendue": "passer",
+        "msg_ok": "Bien : tu ne t'es pas arrêté dans la zone interdite.",
+        "msg_erreur": "Arrêt et stationnement interdits : il ne faut pas s'arrêter ici.",
+        "lecon_id": "lecon-stationnement"
+      },
+      {
+        "id": "ev-sta-2",
+        "sign_id": "oblig-vitesse-min-30",
+        "type": "panneau",
+        "declencheur_m": 260,
+        "fenetre_m": 110,
+        "action_attendue": "vitesse_min",
+        "vitesse_min": 30,
+        "msg_ok": "Bien : tu maintiens au moins 30 km/h (vitesse minimale obligatoire).",
+        "msg_erreur": "Trop lent ! Le rond bleu 30 impose une vitesse minimale de 30 km/h.",
+        "lecon_id": "lecon-obligation"
+      },
+      {
+        "id": "ev-sta-3",
+        "sign_id": "fin-interd-toutes",
+        "type": "panneau",
+        "declencheur_m": 390,
+        "fenetre_m": 90,
+        "action_attendue": "passer",
+        "msg_ok": "Bien : rappel p.10, ce panneau ne lève pas l'interdiction de stationner.",
+        "msg_erreur": "Continue : la fin des interdictions ne concerne pas l'arrêt ni le stationnement.",
+        "lecon_id": "lecon-fin-interdiction"
+      }
+    ]
+  },
+  {
+    "id": "scenario-autoroute",
+    "titre": "Entrée d'autoroute & Grande circulation",
+    "description": "Entrée d'autoroute, intervalle de 70 m, interdiction de dépasser et balises.",
+    "environnement": "autoroute",
+    "niveau": 5,
+    "agglomeration": false,
+    "longueur_m": 580,
+    "categories": ["indication", "interdiction", "balises"],
+    "evenements": [
+      {
+        "id": "ev-aut-1",
+        "sign_id": "ind-autoroute-entree",
+        "type": "panneau",
+        "declencheur_m": 110,
+        "fenetre_m": 100,
+        "action_attendue": "vitesse_min",
+        "vitesse_min": 35,
+        "msg_ok": "Bien : insertion fluide à l'entrée d'autoroute.",
+        "msg_erreur": "Garde une allure fluide en entrant sur l'autoroute.",
+        "lecon_id": "lecon-indication"
+      },
+      {
+        "id": "ev-aut-2",
+        "sign_id": "interd-depasser",
+        "type": "panneau",
+        "declencheur_m": 280,
+        "fenetre_m": 120,
+        "action_attendue": "voie_d",
+        "msg_ok": "Bien : tu restes dans la voie de droite pendant l'interdiction de dépasser.",
+        "msg_erreur": "Interdiction de dépasser : reste dans la voie de droite !",
+        "lecon_id": "lecon-interdiction"
+      },
+      {
+        "id": "ev-aut-3",
+        "sign_id": "ind-autoroute-fin",
+        "type": "panneau",
+        "declencheur_m": 490,
+        "fenetre_m": 110,
+        "action_attendue": "ralentir",
+        "vitesse_max": 45,
+        "msg_ok": "Bien : tu ralentis en approchant de la fin d'autoroute.",
+        "msg_erreur": "Fin d'autoroute : ralentis progressivement.",
+        "lecon_id": "lecon-indication"
+      }
+    ]
+  }
+]
