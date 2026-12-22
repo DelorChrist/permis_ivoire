@@ -103,7 +103,7 @@ export function HomePage() {
         {/* Image portrait centrée / arrière-plan propre sans logo (fondu invisible sur blanc) */}
         <div className="pointer-events-none hidden lg:flex absolute inset-x-0 bottom-0 top-2 justify-center pl-14">
           <img
-            src="/hero-learner.jpg"
+            src={`${import.meta.env.BASE_URL}hero-learner.jpg`}
             alt="Candidate révisant le code de la route sur tablette"
             className="h-full w-auto object-contain object-bottom select-none mix-blend-multiply brightness-[1.03] contrast-[1.03] dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:rounded-t-3xl"
           />
@@ -155,7 +155,7 @@ export function HomePage() {
           {/* Portrait mobile & tablette visible proprement sans chevaucher le texte */}
           <div className="lg:hidden flex justify-center -my-2">
             <img
-              src="/hero-learner.jpg"
+              src={`${import.meta.env.BASE_URL}hero-learner.jpg`}
               alt="Candidate révisant le code de la route sur tablette"
               className="h-72 sm:h-96 w-auto object-contain object-bottom mix-blend-multiply brightness-[1.03] contrast-[1.03] dark:mix-blend-normal"
             />
