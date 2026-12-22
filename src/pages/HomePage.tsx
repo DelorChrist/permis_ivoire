@@ -226,94 +226,110 @@ export function HomePage() {
         </svg>
       </section>
 
-      {/* === 2. SECTION « APPRENEZ • RÉVISEZ • RÉUSSISSEZ » === */}
+      {/* === 2. SECTION « APPRENEZ • RÉVISEZ • RÉUSSISSEZ » (SOBRE ET ÉPURÉE) === */}
       <section className="px-5 sm:px-8 lg:px-12 space-y-6">
-        <div className="space-y-1">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FD8402]/15 text-[#D96B00] dark:text-[#FD8402] text-xs font-bold">
-            Méthode en 3 étapes
-          </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-none text-[#062A52] dark:text-white">
-            Apprenez • Révisez • Réussissez
-          </h2>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div className="space-y-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#D96B00] dark:text-[#FD8402]">
+              Méthode en 3 étapes
+            </p>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-none text-[#062A52] dark:text-white">
+              Apprenez • Révisez • Réussissez
+            </h2>
+          </div>
+          <p className="text-sm text-[var(--text-secondary)] max-w-sm">
+            Un parcours simple du livret officiel jusqu&apos;à la pratique sur route.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
           <Link
             to="/apprendre"
-            className="group rounded-3xl border border-[#CBD5E1] dark:border-[#1F4B7A] bg-white dark:bg-[#0C2340] p-6 flex flex-col gap-5 hover:border-[#0052A3] transition-colors"
+            className="group rounded-2xl border border-[#E2E8F0] dark:border-[#1F4B7A] bg-white dark:bg-[#0C2340] p-6 flex flex-col gap-4 hover:border-[#062A52] dark:hover:border-[#FD8402] transition-colors"
           >
-            <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-[#0052A3]/10 text-[#0052A3] dark:text-[#93C5FD] font-display font-bold text-lg">
-                01
-              </span>
-              <div className="w-11 h-11 rounded-2xl bg-[#0052A3] text-white inline-flex items-center justify-center">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#F0F4F8] dark:bg-[#133256] text-[#062A52] dark:text-white inline-flex items-center justify-center shrink-0">
                 <BookOpen className="w-5 h-5" aria-hidden="true" />
               </div>
+              <div className="min-w-0">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                  Étape 01
+                </span>
+                <h3 className="font-display font-bold text-2xl leading-tight text-[#062A52] dark:text-white">
+                  Apprenez
+                </h3>
+              </div>
             </div>
-            <div className="space-y-1.5">
-              <h3 className="font-display font-bold text-3xl leading-tight text-[#062A52] dark:text-white">
-                Apprendre
-              </h3>
-              <p className="text-sm text-[#3E5570] dark:text-[#B7C9DF] leading-relaxed">
-                {content.lessons.length} leçons claires, recherche et filtres par forme, fiches
-                détaillées et flashcards à retournement.
-              </p>
-            </div>
-            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-[#0052A3] dark:text-[#93C5FD] group-hover:translate-x-1 transition-transform">
-              Explorer les leçons <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <p className="text-sm text-[#475569] dark:text-[#B7C9DF] leading-relaxed">
+              {content.lessons.length} leçons claires, filtres par forme, fiches détaillées et
+              flashcards de mémorisation.
+            </p>
+            <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#062A52] dark:text-white group-hover:text-[#FD8402] transition-colors">
+              Explorer les leçons
+              <ArrowRight
+                className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                aria-hidden="true"
+              />
             </span>
           </Link>
 
-          {/* Carte centrale mise en avant en ORANGE */}
           <Link
             to="/quiz"
-            className="group rounded-3xl border-2 border-[#E06E00] bg-[#FD8402] text-white p-6 md:scale-[1.03] shadow-[0_14px_32px_-12px_rgba(253,132,2,0.55)] flex flex-col gap-5 hover:bg-[#EB7700] transition-all"
+            className="group rounded-2xl border border-[#FD8402]/50 bg-[#FFFBF7] dark:bg-[#0F2C4E] p-6 flex flex-col gap-4 hover:border-[#FD8402] transition-colors"
           >
-            <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-white/25 text-white font-display font-bold text-lg">
-                02
-              </span>
-              <div className="w-11 h-11 rounded-2xl bg-white text-[#FD8402] inline-flex items-center justify-center shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#FD8402]/15 text-[#D96B00] dark:text-[#FD8402] inline-flex items-center justify-center shrink-0">
                 <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
               </div>
+              <div className="min-w-0">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#D96B00] dark:text-[#FD8402]">
+                  Étape 02
+                </span>
+                <h3 className="font-display font-bold text-2xl leading-tight text-[#062A52] dark:text-white">
+                  Révisez
+                </h3>
+              </div>
             </div>
-            <div className="space-y-1.5">
-              <h3 className="font-display font-bold text-3xl leading-tight text-white">
-                Révisez
-              </h3>
-              <p className="text-sm text-white/95 leading-relaxed">
-                Quiz par catégorie, mode mixte ou examen chronométré de 30 questions avec
-                correction immédiate et reprise des erreurs.
-              </p>
-            </div>
-            <span className="mt-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-full bg-[#062A52] text-white text-sm font-bold group-hover:translate-x-0.5 transition-transform w-fit">
-              Lancer un quiz <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <p className="text-sm text-[#475569] dark:text-[#B7C9DF] leading-relaxed">
+              Quiz par catégorie, mode mixte ou examen chronométré de 30 questions avec correction
+              immédiate.
+            </p>
+            <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#D96B00] dark:text-[#FD8402]">
+              Lancer un quiz
+              <ArrowRight
+                className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                aria-hidden="true"
+              />
             </span>
           </Link>
 
           <Link
             to="/conduite"
-            className="group rounded-3xl border border-[#CBD5E1] dark:border-[#1F4B7A] bg-white dark:bg-[#0C2340] p-6 flex flex-col gap-5 hover:border-[#009940] transition-colors"
+            className="group rounded-2xl border border-[#E2E8F0] dark:border-[#1F4B7A] bg-white dark:bg-[#0C2340] p-6 flex flex-col gap-4 hover:border-[#062A52] dark:hover:border-[#FD8402] transition-colors"
           >
-            <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-[#009940]/15 text-[#008A38] dark:text-[#0AB449] font-display font-bold text-lg">
-                03
-              </span>
-              <div className="w-11 h-11 rounded-2xl bg-[#009940] text-white inline-flex items-center justify-center">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#F0F4F8] dark:bg-[#133256] text-[#062A52] dark:text-white inline-flex items-center justify-center shrink-0">
                 <CarFront className="w-5 h-5" aria-hidden="true" />
               </div>
+              <div className="min-w-0">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                  Étape 03
+                </span>
+                <h3 className="font-display font-bold text-2xl leading-tight text-[#062A52] dark:text-white">
+                  Réussissez
+                </h3>
+              </div>
             </div>
-            <div className="space-y-1.5">
-              <h3 className="font-display font-bold text-3xl leading-tight text-[#062A52] dark:text-white">
-                Réussissez
-              </h3>
-              <p className="text-sm text-[#3E5570] dark:text-[#B7C9DF] leading-relaxed">
-                {content.scenarios.length} parcours de conduite interactifs avec feux, agent de
-                circulation, passage à niveau et schémas de priorité.
-              </p>
-            </div>
-            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-[#008A38] dark:text-[#0AB449] group-hover:translate-x-1 transition-transform">
-              Ouvrir la simulation <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <p className="text-sm text-[#475569] dark:text-[#B7C9DF] leading-relaxed">
+              {content.scenarios.length} parcours de conduite 3D avec feux, agent de circulation,
+              carrefours et priorités.
+            </p>
+            <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#062A52] dark:text-white group-hover:text-[#FD8402] transition-colors">
+              Ouvrir la simulation
+              <ArrowRight
+                className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                aria-hidden="true"
+              />
             </span>
           </Link>
         </div>
