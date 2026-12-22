@@ -1,15 +1,14 @@
-import { Link } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
   CarFront,
   ClipboardCheck,
-  GraduationCap,
   Layers,
+  Search,
   ShieldCheck,
   Sparkles,
-  Star,
-  Timer,
   WifiOff,
   AlertTriangle,
 } from 'lucide-react';
@@ -20,59 +19,18 @@ import { useQuizHistoryStore } from '../store/quizHistory';
 import { aggregateCategoryStats } from '../quiz/engine';
 import { SignPlate } from '../components/SignPlate';
 import { InstallButton } from '../components/InstallButton';
-
-/** Anneau circulaire de progression fidèle à la maquette */
-function ProgressRing({ percent }: { percent: number }) {
-  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
-  const r = 54;
-  const c = 2 * Math.PI * r;
-  const offset = c - (clamped / 100) * c;
-
-  return (
-    <div className="relative w-28 h-28 lg:w-[116px] lg:h-[116px] mx-auto flex items-center justify-center">
-      <svg className="w-full h-full -rotate-90" viewBox="0 0 128 128" aria-hidden="true">
-        <circle
-          cx="64"
-          cy="64"
-          r={r}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="6.5"
-          className="text-black/10 dark:text-white/15"
-        />
-        <circle
-          cx="64"
-          cy="64"
-          r={r}
-          fill="none"
-          stroke="#062A52"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-          className="dark:stroke-[#FD8402] transition-[stroke-dashoffset] duration-500"
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-display font-extrabold text-[34px] leading-none tabular-nums text-[#062A52] dark:text-white">
-          {clamped}%
-        </span>
-        <span className="text-[10px] font-bold text-[var(--text-secondary)] mt-0.5">
-          Progression
-        </span>
-      </div>
-    </div>
-  );
-}
+import { normalizeText } from '../utils/format';
 
 export function HomePage() {
   const content = loadContent();
-  const { learnedSignIds, lastVisitedLessonCat } = useProgressStore();
+  const navigate = useNavigate();
+  const { lastVisitedLessonCat } = useProgressStore();
   const { attempts } = useQuizHistoryStore();
 
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+
   const totalSigns = content.signs.length;
-  const learnedCount = learnedSignIds.filter((id) => content.signsById.has(id)).length;
-  const globalPercent = totalSigns > 0 ? Math.round((learnedCount / totalSigns) * 100) : 0;
 
   const stats = aggregateCategoryStats(attempts);
   const weakCats = stats.filter((s) => s.percent < 75).slice(0, 3);
@@ -80,6 +38,41 @@ export function HomePage() {
   const resumeLesson =
     (lastVisitedLessonCat && content.lessonsByCategory.get(lastVisitedLessonCat as never)) ||
     content.lessons[0];
+
+  const handleBannerSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    const norm = normalizeText(trimmed);
+
+    if (selectedCategory) {
+      const qs = trimmed ? `?q=${encodeURIComponent(trimmed)}` : '';
+      navigate(`/apprendre/${selectedCategory}${qs}`);
+      return;
+    }
+
+    if (norm) {
+      const matchedSign = content.signs.find(
+        (s) =>
+          normalizeText(s.nom).includes(norm) ||
+          normalizeText(s.signification).includes(norm) ||
+          normalizeText(s.regle).includes(norm)
+      );
+      if (matchedSign) {
+        navigate(`/panneau/${matchedSign.id}`);
+        return;
+      }
+      const matchedLesson = content.lessons.find(
+        (l) =>
+          normalizeText(l.titre).includes(norm) || normalizeText(l.resume).includes(norm)
+      );
+      if (matchedLesson) {
+        navigate(`/apprendre/${matchedLesson.categorie}?q=${encodeURIComponent(trimmed)}`);
+        return;
+      }
+    }
+
+    navigate(`/apprendre/${resumeLesson.categorie}`);
+  };
 
   const dayIndex = Math.floor(Date.now() / 86400000) % content.signs.length;
   const dailySign = content.signs[dayIndex];
@@ -98,125 +91,140 @@ export function HomePage() {
 
   return (
     <div className="space-y-12 sm:space-y-16 pb-12 sm:pb-16">
-      {/* === 1. HERO EXACTEMENT SELON LA CAPTURE (100% ÉCRAN, SANS SCROLL) === */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#0B1F38] lg:h-[calc(100dvh-78px)] lg:min-h-[480px] lg:max-h-[760px] flex items-stretch">
-        {/* Image portrait centrée / arrière-plan propre sans logo (fondu invisible sur blanc) */}
-        <div className="pointer-events-none hidden lg:flex absolute inset-x-0 bottom-0 top-2 justify-center pl-14">
-          <img
-            src={`${import.meta.env.BASE_URL}hero-learner.jpg`}
-            alt="Candidate révisant le code de la route sur tablette"
-            className="h-full w-auto object-contain object-bottom select-none mix-blend-multiply brightness-[1.03] contrast-[1.03] dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:rounded-t-3xl"
-          />
-        </div>
+      {/* === 1. BANNER PHOTOGRAPHIQUE AVEC BARRE DE RECHERCHE ET BORDURE COURBÉE === */}
+      <section className="relative overflow-hidden min-h-[480px] sm:min-h-[540px] lg:h-[calc(100dvh-78px)] lg:max-h-[670px] flex flex-col items-center justify-center">
+        {/* Photo contextuelle en fond (conduite sur route ensoleillée) */}
+        <img
+          src={`${import.meta.env.BASE_URL}banner-road.jpg`}
+          alt="Vue depuis le poste de conduite sur une route ensoleillée"
+          className="absolute inset-0 w-full h-full object-cover object-center select-none"
+        />
+        {/* Voile bleu marine de notre charte graphique pour un contraste parfait */}
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#062A52]/80 via-[#062A52]/70 to-[#062A52]/85"
+          aria-hidden="true"
+        />
 
-        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 py-6 lg:py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Colonne gauche : titre condensé empilé + sous-titre + 1 bouton pilule bleu + carte flottante */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4 py-1">
-            <div className="space-y-4 my-auto">
-              <h1 className="font-display font-extrabold text-[50px] sm:text-[62px] lg:text-[68px] leading-[0.92] tracking-tight text-[#062A52] dark:text-white">
-                <span className="block">Le code</span>
-                <span className="block">de la route</span>
-                <span className="block">
-                  à portée de <span className="text-[#FD8402]">main</span>.
-                </span>
-              </h1>
+        {/* Contenu centré du banner */}
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 pt-8 pb-20 sm:pb-24 text-center space-y-6">
+          <div className="space-y-2.5">
+            <p className="text-xs sm:text-sm font-bold tracking-wide text-white/90">
+              Livret officiel · Cours, Quiz &amp; Simulation de conduite 3D
+            </p>
+            <h1 className="font-display font-extrabold text-[40px] sm:text-[56px] lg:text-[64px] leading-[1.02] tracking-tight text-white">
+              <span className="block">Le code de la route</span>
+              <span className="block">
+                à portée de <span className="text-[#FD8402]">main</span> !
+              </span>
+            </h1>
+          </div>
 
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-sm">
-                Permis Ivoire simplifie ton apprentissage du livret officiel jusqu&apos;à la
-                réussite de l&apos;examen.
-              </p>
-
-              <div className="pt-1">
-                <Link
-                  to={`/apprendre/${resumeLesson.categorie}`}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 rounded-full bg-[#0052A3] text-white font-bold text-sm hover:bg-[#003B75] transition-colors shadow-sm"
+          {/* Barre flottante translucide de recherche (fidèle à la maquette) */}
+          <form
+            onSubmit={handleBannerSearch}
+            className="w-full rounded-2xl bg-white/85 dark:bg-[#0C2340]/90 backdrop-blur-md p-3.5 sm:p-4 shadow-2xl border border-white/40 dark:border-[#1F4B7A]"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end text-left">
+              <div className="md:col-span-5 space-y-1">
+                <label
+                  htmlFor="banner-keyword"
+                  className="block text-xs font-bold text-[#062A52] dark:text-white/90"
                 >
-                  Commencer la session
-                </Link>
-              </div>
-            </div>
-
-            {/* Carte flottante bas-gauche */}
-            <div>
-              <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0C2340] shadow-[0_8px_24px_-12px_rgba(6,42,82,0.22)] border border-[#E2E8F0] dark:border-[#1F4B7A]">
-                <div className="w-9 h-9 rounded-xl bg-[#0AB449]/20 inline-flex items-center justify-center shrink-0">
-                  <Star className="w-4 h-4 text-[#008A38] dark:text-[#0AB449]" aria-hidden="true" />
-                </div>
-                <div className="leading-tight">
-                  <p className="font-display font-extrabold text-lg tabular-nums text-[#062A52] dark:text-white">
-                    {totalSigns}
-                  </p>
-                  <p className="text-[11px] text-[var(--text-secondary)]">Panneaux du livret</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Portrait mobile & tablette visible proprement sans chevaucher le texte */}
-          <div className="lg:hidden flex justify-center -my-2">
-            <img
-              src={`${import.meta.env.BASE_URL}hero-learner.jpg`}
-              alt="Candidate révisant le code de la route sur tablette"
-              className="h-72 sm:h-96 w-auto object-contain object-bottom mix-blend-multiply brightness-[1.03] contrast-[1.03] dark:mix-blend-normal"
-            />
-          </div>
-
-          {/* Espace central laissant respirer le portrait */}
-          <div className="hidden lg:block lg:col-span-4" aria-hidden="true" />
-
-          {/* Colonne droite : 3 cartes empilées tenant entièrement à l'écran */}
-          <div className="lg:col-span-3 flex flex-col justify-center gap-2.5 w-full max-w-[280px] mx-auto lg:ml-auto lg:mr-0">
-            {/* Carte 1 : Disponibilité */}
-            <div className="rounded-2xl border border-[#062A52]/25 dark:border-[#1F4B7A] bg-white dark:bg-[#0C2340] p-3 flex items-center gap-3 shadow-sm">
-              <div className="relative w-9 h-9 rounded-full bg-[#FD8402]/15 text-[#D96B00] dark:text-[#FD8402] inline-flex items-center justify-center shrink-0">
-                <GraduationCap className="w-4 h-4" aria-hidden="true" />
-                <span
-                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#0AB449] ring-2 ring-white dark:ring-[#0C2340]"
-                  aria-hidden="true"
+                  Panneau ou règle :
+                </label>
+                <input
+                  id="banner-keyword"
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Stop, virage, zone 30, priorité..."
+                  className="w-full min-h-[46px] px-3.5 rounded-xl bg-white dark:bg-[#062A52] border border-[#CBD5E1] dark:border-[#1F4B7A] text-sm text-[#062A52] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#FD8402]"
                 />
               </div>
-              <div className="min-w-0 leading-tight">
-                <p className="font-bold text-sm text-[#062A52] dark:text-white truncate">
-                  Livret officiel
-                </p>
-                <p className="text-[11px] font-bold text-[#008A38] dark:text-[#0AB449] mt-0.5">
-                  Disponible hors ligne
-                </p>
+
+              <div className="md:col-span-4 space-y-1">
+                <label
+                  htmlFor="banner-category"
+                  className="block text-xs font-bold text-[#062A52] dark:text-white/90"
+                >
+                  Catégorie :
+                </label>
+                <select
+                  id="banner-category"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full min-h-[46px] px-3.5 rounded-xl bg-white dark:bg-[#062A52] border border-[#CBD5E1] dark:border-[#1F4B7A] text-sm text-[#062A52] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FD8402]"
+                >
+                  <option value="">Toutes les catégories</option>
+                  {content.lessons.map((l) => (
+                    <option key={l.id} value={l.categorie}>
+                      {l.titre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="md:col-span-3">
+                <button
+                  type="submit"
+                  className="w-full min-h-[46px] px-4 rounded-xl bg-[#FD8402] hover:bg-[#E07400] text-[#062A52] font-display font-extrabold text-base tracking-wider uppercase inline-flex items-center justify-center gap-2 transition-colors shadow-md cursor-pointer"
+                >
+                  Rechercher
+                  <Search className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
+          </form>
 
-            {/* Carte 2 : Anneau de progression */}
-            <div className="rounded-2xl border border-[#062A52]/25 dark:border-[#1F4B7A] bg-white dark:bg-[#0C2340] px-4 py-4 text-center space-y-2 shadow-sm">
-              <div>
-                <h2 className="font-display font-bold text-2xl leading-none text-[#062A52] dark:text-white">
-                  Ta progression
-                </h2>
-                <p className="text-[11px] text-[var(--text-secondary)] mt-1">
-                  {learnedCount === 0
-                    ? 'Bon départ ! Lance une leçon.'
-                    : `Bravo ! ${learnedCount}/${totalSigns} appris.`}
-                </p>
-              </div>
-              <ProgressRing percent={globalPercent} />
-            </div>
-
-            {/* Carte 3 : Prochain examen */}
+          {/* Liens rapides sous la barre (comme "Trending Keywords") */}
+          <p className="text-xs sm:text-sm text-white/90 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
+            <span className="font-bold text-white">Accès rapides :</span>
+            <Link
+              to="/apprendre/danger_permanent"
+              className="hover:text-[#FD8402] underline-offset-2 hover:underline transition-colors"
+            >
+              Panneaux de danger
+            </Link>
+            <span>,</span>
+            <Link
+              to="/apprendre/interdiction"
+              className="hover:text-[#FD8402] underline-offset-2 hover:underline transition-colors"
+            >
+              Interdictions
+            </Link>
+            <span>,</span>
+            <Link
+              to="/apprendre/ordres_passage"
+              className="hover:text-[#FD8402] underline-offset-2 hover:underline transition-colors"
+            >
+              Ordres de passage
+            </Link>
+            <span>,</span>
+            <Link
+              to="/conduite"
+              className="hover:text-[#FD8402] underline-offset-2 hover:underline transition-colors"
+            >
+              Simulation 3D
+            </Link>
+            <span>,</span>
             <Link
               to="/quiz/session?mode=examen"
-              className="rounded-2xl bg-[#FFF0E0] dark:bg-[#FD8402]/20 border border-[#FD8402]/40 p-3 flex items-center gap-3 hover:bg-[#FFE4C7] dark:hover:bg-[#FD8402]/30 transition-colors"
+              className="hover:text-[#FD8402] underline-offset-2 hover:underline transition-colors"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#062A52] text-white inline-flex items-center justify-center shrink-0">
-                <Timer className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="font-bold text-sm text-[#062A52] dark:text-white truncate">
-                  Prochain examen
-                </p>
-                <p className="text-[11px] text-[var(--text-secondary)]">30 questions · 20 min</p>
-              </div>
+              Examen (30 q)
             </Link>
-          </div>
+          </p>
         </div>
+
+        {/* Bordure inférieure courbée blanche (fidèle à la maquette) */}
+        <svg
+          viewBox="0 0 1440 110"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-12 sm:h-16 lg:h-20 text-white dark:text-[#07182E]"
+        >
+          <path fill="currentColor" d="M0,0 Q720,130 1440,0 L1440,110 L0,110 Z" />
+        </svg>
       </section>
 
       {/* === 2. SECTION « APPRENEZ • RÉVISEZ • RÉUSSISSEZ » === */}

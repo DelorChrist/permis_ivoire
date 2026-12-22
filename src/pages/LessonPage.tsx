@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,10 +19,11 @@ import { normalizeText, clsx } from '../utils/format';
 
 export function LessonPage() {
   const { categorie } = useParams<{ categorie: string }>();
+  const [searchParams] = useSearchParams();
   const content = loadContent();
   const { learnedSignIds, toggleLearnedSign, setLastVisitedLesson } = useProgressStore();
 
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [shapeFilter, setShapeFilter] = useState<string>('toutes');
   const [statusFilter, setStatusFilter] = useState<'tous' | 'appris' | 'a_apprendre'>('tous');
 

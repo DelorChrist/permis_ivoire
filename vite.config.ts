@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'favicon-round.png', 'logo.png', 'hero-learner.jpg', 'icons/*.png', 'signs/**/*'],
+      includeAssets: ['favicon.svg', 'favicon-round.png', 'logo.png', 'banner-road.jpg', 'hero-learner.jpg', 'icons/*.png', 'signs/**/*'],
       manifest: {
         name: 'Permis Ivoire : Code de la Route',
         short_name: 'Permis Ivoire',
